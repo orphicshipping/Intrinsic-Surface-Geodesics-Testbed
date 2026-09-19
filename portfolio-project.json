@@ -1,0 +1,24 @@
+{
+  "schema": "portfolio-project-v1",
+  "project": "Intrinsic-Surface-Geodesics-Testbed",
+  "status": "planned",
+  "claim_scope": "intrinsic-paths-on-triangle-meshes",
+  "first_reference_objects": [
+    "planar-mesh",
+    "cylindrical-mesh",
+    "spherical-mesh"
+  ],
+  "required_evidence": [
+    "mesh-provenance",
+    "mesh-quality-report",
+    "analytic-reference-error",
+    "refinement-study",
+    "tolerance-budget",
+    "canonical-artifact-digest"
+  ],
+  "does_not_own": [
+    "scanner-calibration",
+    "jacobi-propagation",
+    "robot-motion-control"
+  ]
+}
