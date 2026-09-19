@@ -33,6 +33,10 @@ robot control. Its natural bridge to the Curved-Surface Geodesic Sensitivity pro
 is a later comparison between finite path perturbations on scanned coupons and local
 Jacobi predictions on a declared smooth model.
 
+The exact bridge is the [Curved-Surface Geodesic Sensitivity](https://github.com/giasonpooni/Curved-Surface-Geodesic-Sensitivity)
+evidence contract; [Flat-Torus Geodesic Reference](https://github.com/giasonpooni/Flat-Torus-Geodesic-Reference)
+remains an analytic regression source, not a mesh implementation dependency.
+
 An industrial pilot should use a manufactured coupon with fiducials, repeated scans,
 and independent path-length measurements. Until then, any inspection or tool-path
 benefit remains a proposed use case.
