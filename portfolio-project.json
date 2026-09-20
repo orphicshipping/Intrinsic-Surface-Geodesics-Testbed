@@ -3,11 +3,6 @@
   "project": "Intrinsic-Surface-Geodesics-Testbed",
   "status": "planned",
   "claim_scope": "intrinsic-paths-on-triangle-meshes",
-  "first_reference_objects": [
-    "planar-mesh",
-    "cylindrical-mesh",
-    "spherical-mesh"
-  ],
   "required_evidence": [
     "mesh-provenance",
     "mesh-quality-report",
