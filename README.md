@@ -1,41 +1,82 @@
 # Intrinsic Surface Geodesics Testbed
 
-Part of **Notation Systems' computational instrumentation and evidence infrastructure** for industrial and cyber-physical systems.
+Part of **Notation Systems' computational instrumentation and evidence infrastructure**.
 
-[Stack map](https://github.com/giasonpooni/Computational-Instrumentation-Workbench/blob/main/docs/STACK.md) · [Component role and interfaces](docs/STACK_ROLE.md)
+**Status: experimental.** This repository implements a bounded Dijkstra baseline
+on the Euclidean edge lengths of a declared triangle mesh. Its answer is an
+**edge-constrained upper bound** on continuous distance on that piecewise-flat
+mesh. A continuous surface geodesic solver is not implemented.
 
-**Status: planned.** Research scaffold concerning intrinsic distances and paths on triangle meshes.
-This repository does not yet claim a mesh-geodesic implementation.
+For example, the supplied unit-square mesh gives corner-to-corner edge distance
+`2`, while a path through triangle interiors has length `sqrt(2)`. Refining the
+mesh need not eliminate that edge-direction bias.
 
-The current contents are a project declaration, scope documentation and scaffold
-checks. Those checks validate repository metadata and status; they do not
-validate a numerical algorithm or establish physical accuracy.
+## Run
 
-## Scaffold status and declared subject
-
-```mermaid
-flowchart TD
-M["Project declaration"] --> C["Metadata and status checks"]
-  R["README planned status"] --> C
-  C --> O["Scaffold test outcome"]
-  I["Meshes with intrinsic geometry"] -. "proposed subject" .-> M
-  M -. "not implemented" .-> N["No mesh-geodesic engine"]
-  N -. "no executable connection" .-> W["Workbench integration unavailable"]
-```
-
-Solid arrows show only the implemented scaffold tests. Dotted arrows mark the declared research subject and absent numerical boundaries. Passing metadata checks does not validate an algorithm, produce a scientific result or admit evidence into the workbench.
-
-[Instrumentation diagram atlas](https://github.com/giasonpooni/Computational-Instrumentation-Workbench/blob/main/docs/DIAGRAMS.md).
-
-## Check the scaffold
+Python 3.11 or newer; the runtime uses only the standard library.
 
 ```sh
+python -m pip install .
+python -m intrinsic_surface_geodesics < examples/request.json
 python -m unittest discover -s tests -v
+python -m pip install "setuptools>=77" wheel
+python scripts/check_installed.py
+python examples/refinement_study.py > refinement-study.json
 ```
 
-See [scope and exclusions](docs/SCOPE.md) and
-[contributor invariants](CONTRIBUTING.md).
+The first command-line example uses shell input redirection. On PowerShell:
 
-## License
+```powershell
+Get-Content -Raw examples/request.json | python -m intrinsic_surface_geodesics
+```
+
+The public API is `run(request: dict) -> dict` and
+`validate_request(request: dict) -> dict`. Validation returns a detached copy
+without rewriting numeric types or provenance. See [the JSON contract](docs/CONTRACT.md).
+
+```python
+import json
+from pathlib import Path
+from intrinsic_surface_geodesics import run
+
+result = run(json.loads(Path("examples/request.json").read_bytes()))
+print(result["solution"]["target_path"])
+print(result["bounds"])
+```
+
+## Delivered boundary
+
+The result retains the exact request, mesh provenance, settings, a quality report,
+all source-to-vertex edge distances, one deterministic target path, Euclidean
+lower bounds, a target gap, an explicit tolerance budget and content digests.
+Disconnected targets return `null` distance and an empty path. Degenerate,
+duplicate, coincident, isolated and nonmanifold geometry is refused. Boundaries,
+disconnection and inconsistent face orientation are reported; self-intersections
+are not checked. No geometry is silently repaired.
+
+```mermaid
+flowchart LR
+  M["Declared mesh and provenance"] --> Q["Quality and contract checks"]
+  Q --> D["Dijkstra on mesh edges"]
+  D --> R["Path, distances, numerical bounds and digest"]
+  R --> W["Explicit source-pinned workbench adapter"]
+```
+
+The tests exercise analytical planar and folded meshes, rotation and scaling,
+disconnection, topology defects, JSON refusals and refinement. CI runs them from
+an isolated installed wheel on Linux and Windows. The [finite refinement study](docs/REFINEMENT.md)
+shows both persistent bias under one subdivision family and improvement when a
+refinement introduces an aligned edge path. It does not establish convergence
+for arbitrary meshes.
+
+[CGAL's surface shortest-path package](https://doc.cgal.org/latest/Surface_mesh_shortest_path/index.html)
+supports paths through face interiors and face locations. That is a different,
+unimplemented capability here. The present distance bounds concern the declared
+mesh, not an unknown scanned object: scan noise, calibration uncertainty and
+physical accuracy are not established.
+
+[Stack map](https://github.com/giasonpooni/Computational-Instrumentation-Workbench/blob/main/docs/STACK.md)
+Â· [Component boundary](docs/STACK_ROLE.md) Â· [Scope](docs/SCOPE.md)
+Â· [Contributor invariants](CONTRIBUTING.md)
 
 MIT. See [LICENSE](LICENSE).

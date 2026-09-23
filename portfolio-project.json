@@ -1,8 +1,10 @@
 {
   "schema": "portfolio-project-v1",
   "project": "Intrinsic-Surface-Geodesics-Testbed",
-  "status": "planned",
-  "claim_scope": "intrinsic-paths-on-triangle-meshes",
+  "status": "experimental",
+  "claim_scope": "edge_constrained_upper_bound_on_declared_piecewise_flat_mesh",
+  "implemented": ["edge-dijkstra", "mesh-quality-checks", "distance-bounds", "planar-refinement-study", "json-cli"],
+  "not_implemented": ["continuous-surface-geodesic-solver", "physical-accuracy-validation"],
   "required_evidence": [
     "mesh-provenance",
     "mesh-quality-report",

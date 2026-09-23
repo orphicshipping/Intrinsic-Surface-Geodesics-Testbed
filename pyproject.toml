@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "intrinsic-surface-geodesics-testbed"
+version = "0.1.0"
+description = "Bounded triangle-mesh edge shortest paths with explicit surface-distance bounds"
+requires-python = ">=3.11"
+license = "MIT"
+readme = "README.md"
+dependencies = []
+
+[project.scripts]
+isgt = "intrinsic_surface_geodesics.__main__:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

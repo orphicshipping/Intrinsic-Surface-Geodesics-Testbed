@@ -1,47 +1,32 @@
 # Intrinsic Surface Geodesics Testbed in the instrumentation stack
 
-Notation Systems develops computational instrumentation and evidence infrastructure for industrial and cyber-physical systems.
-This component owns **intrinsic paths on triangle meshes**. The [stack map](https://github.com/giasonpooni/Computational-Instrumentation-Workbench/blob/main/docs/STACK.md) locates all public components and distinguishes implemented paths from specifications and scaffolds.
+Notation Systems develops computational instrumentation and evidence infrastructure.
+This component supplies an experimental **mesh-edge shortest-path baseline** for
+investigating declared piecewise-flat surfaces. The
+[stack map](https://github.com/giasonpooni/Computational-Instrumentation-Workbench/blob/main/docs/STACK.md)
+tracks workbench deployment separately from provider implementation.
 
-## Current boundary
-
-| Property | Scope |
+| Property | Delivered scope |
 | --- | --- |
-| Implementation | Planned scaffold; metadata checks only |
-| Workbench connection | No numerical implementation or adapter |
-| Inputs | Proposed subject: triangle meshes with declared intrinsic geometry. |
-| Outputs | Current deliverable: project declaration, scope and scaffold checks. |
+| Implementation | Dijkstra edge paths; continuous surface solver unimplemented |
+| Public API | `intrinsic_surface_geodesics.run` and `validate_request` |
+| CLI | Bounded JSON stdin to `python -m intrinsic_surface_geodesics` |
+| Input | Provenanced triangle mesh, vertex endpoints, settings and tolerance declarations |
+| Output | Retained request, quality report, distances, path, bounds and content digest |
+| Workbench seam | Explicit adapter can pin this executable package; this repository does not deploy CIW |
 
-It does not yet provide mesh geodesics, scanner registration or robot path planning. Smooth-surface sensitivity remains a separate component.
+The [contract](CONTRACT.md) separates a mesh declaration from numerical output.
+Source and coordinate declarations remain explicit. Edge-graph discretization
+error is distinct from scan noise and calibration uncertainty; no measured
+covariance is manufactured. A numerical path is not a robot command, a physical
+measurement, a state estimate or an acceptance decision.
 
-## Declared evidence boundary
+Content digests identify the mesh, exact request and result. Execution occurrence,
+provider revision and independent verification identities belong to an explicit
+integration envelope; repeated identical computations deliberately retain the
+same standalone artifact digest. The module does not claim invocation freshness.
 
-```mermaid
-flowchart TD
-I["Proposed mesh, units and frame"] -. "required declaration" .-> E["Declared evidence boundary"]
-  P["Source, preprocessing and digest"] -. "required provenance" .-> E
-  Q["Mesh-quality report"] -. "required diagnostic" .-> E
-  R["Reference error and refinement study"] -. "required validation" .-> E
-  B["Tolerance budget and artifact digest"] -. "required evidence" .-> E
-  E -. "not implemented" .-> N["No numerical admission or path result"]
-```
-
-Dotted arrows show existing declared evidence requirements, not executable mesh checks or a solver. Source and coordinate declarations must remain explicit. Geometric discretization error is distinct from scan noise and calibration uncertainty; no measured covariance is manufactured by a metadata check. The scaffold supplies no mesh path, smooth Jacobi propagation, scanner registration or robot command.
-
-[Instrumentation diagram atlas](https://github.com/giasonpooni/Computational-Instrumentation-Workbench/blob/main/docs/DIAGRAMS.md).
-
-## Interoperability
-
-Integrations use the component's documented contract and an explicit adapter. They preserve source observations, ordered quantities, units, coordinate/frame meaning, time semantics, missingness and declared uncertainty where applicable. An unimplemented field or conversion must be reported as unsupported rather than silently inferred.
-
-Evidence identity names the source record; operation identity names the versioned computation; execution identity names an invocation; result identity names its output; verification identity names a scoped check. These are integration requirements, not a claim that every standalone repository already implements all five record types.
-
-Display names and repository locations do not rename packages, schemas, operation IDs, retained corpus keys or historical runtime pins. CIW integrations use the exact source revisions named in its runtime manifests and operating guides; a provider's current default branch is not a substitute for that binding. Published numerical records retain their original run scope.
-
-## Technical references
-
-- [Overview and runnable instructions](../README.md)
-- [docs/SCOPE.md](SCOPE.md)
-- [CONTRIBUTING.md](../CONTRIBUTING.md)
-
-Private customer state, deployment configuration and calibration knowledge are outside this public component description. Applicable repository licenses and source-data rights remain controlling; a shared stack identity is not a license grant or a change of repository visibility.
+CIW integrations must use exact provider revisions. Display names and repository
+locations do not rename packages, schemas or historical pins. Private customer
+state and calibration knowledge remain outside this public component. MIT
+licensing here does not grant rights to supplied mesh data.

@@ -1,15 +1,28 @@
-name: scaffold-contract
+name: numerical-edge-baseline
 
 on:
   push:
   pull_request:
 
+permissions:
+  contents: read
+
 jobs:
   validate:
-    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: python -m unittest discover -s tests -v
+      - run: python -m pip install 'setuptools>=77' wheel
+      - run: python scripts/check_installed.py
+      - run: python -m pip install --no-deps .
+      - run: python examples/refinement_study.py > refinement-study.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: planar-refinement-study-${{ matrix.os }}
+          path: refinement-study.json
