@@ -8,6 +8,7 @@ floating-point intervals or a bound on distance on an unknown physical surface.
 from __future__ import annotations
 
 from copy import deepcopy
+from fractions import Fraction
 from hashlib import sha256
 import heapq
 import json
@@ -79,6 +80,15 @@ def _geometry(mesh, minimum_quality):
             raise ValueError("mesh quality: duplicate triangle")
         seen.add(key)
         a, b, c = (vertices[index] for index in triangle)
+        # Decide exact degeneracy before normalized binary64 arithmetic: scaling
+        # can turn an exactly zero cross product into a tiny nonzero residual.
+        # Fractions represent the retained binary64 coordinates exactly; the
+        # bounded request keeps this predicate's arithmetic finite and small.
+        exact_u = [Fraction.from_float(b[i]) - Fraction.from_float(a[i]) for i in range(3)]
+        exact_v = [Fraction.from_float(c[i]) - Fraction.from_float(a[i]) for i in range(3)]
+        if all(exact_u[i] * exact_v[j] == exact_u[j] * exact_v[i]
+               for i, j in ((0, 1), (0, 2), (1, 2))):
+            raise ValueError("mesh quality: degenerate triangle")
         lengths = [math.dist(a, b), math.dist(b, c), math.dist(c, a)]
         longest = max(lengths)
         if min(lengths) <= 0:

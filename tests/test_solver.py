@@ -137,6 +137,19 @@ class NumericalTests(unittest.TestCase):
 
 
 class RefusalTests(unittest.TestCase):
+    def test_exact_collinearity_is_refused_at_zero_quality_threshold(self):
+        request = example()
+        request["settings"]["minimum_triangle_quality"] = 0
+        request["mesh"]["triangles"] = [[0, 1, 2]]
+        # Normalizing this exact integer geometry previously created a positive
+        # cross-product residual of about 1.55e-17 and admitted a zero-area face.
+        for scale in (1.0, 2.0 ** -100, 2.0 ** 10):
+            with self.subTest(scale=scale):
+                request["mesh"]["vertices"] = [[scale*x for x in row]
+                    for row in [[0, 0, 0], [1, 3, 7], [3, 9, 21]]]
+                with self.assertRaisesRegex(ValueError, "degenerate"):
+                    run(reseal(request))
+
     def test_quality_defects(self):
         cases = {
             "duplicate": ([[0,0,0],[1,0,0],[0,1,0]], [[0,1,2],[2,1,0]]),
