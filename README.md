@@ -75,8 +75,9 @@ unimplemented capability here. The present distance bounds concern the declared
 mesh, not an unknown scanned object: scan noise, calibration uncertainty and
 physical accuracy are not established.
 
-[Stack map](https://github.com/giasonpooni/Computational-Instrumentation-Workbench/blob/main/docs/STACK.md)
-Â· [Component boundary](docs/STACK_ROLE.md) Â· [Scope](docs/SCOPE.md)
-Â· [Contributor invariants](CONTRIBUTING.md)
+[Notations Engineering Terminal (CIW)](https://github.com/giasonpooni/Notations-Engineering-Terminal)
+· [Stack map](https://github.com/giasonpooni/Notations-Engineering-Terminal/blob/main/docs/STACK.md)
+· [Component boundary](docs/STACK_ROLE.md) · [Scope](docs/SCOPE.md)
+· [Contributor invariants](CONTRIBUTING.md)
 
 MIT. See [LICENSE](LICENSE).
