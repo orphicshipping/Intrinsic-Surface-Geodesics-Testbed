@@ -1,4 +1,25 @@
-# Intrinsic Surface Geodesics Testbed
+# Mesh Path
+
+**Find paths along mesh edges and inspect distance bounds, geometry quality and numerical limits.**
+
+| NET micro-tool | Identity and scope |
+| --- | --- |
+| User-facing name | **Mesh Path** |
+| Proposed NET operation | `geometry.mesh_path` |
+| Implementation repository | `Intrinsic-Surface-Geodesics-Testbed` |
+| Existing import and CLI module | `intrinsic_surface_geodesics` |
+| Current boundary | Dijkstra shortest paths along the edges of a declared triangle mesh; not continuous surface geodesics |
+
+`geometry.mesh_path` is the agreed NET-facing target, **not a newly registered
+command or an implemented Blender/Godot/Bevy plugin**. Use the existing JSON and
+Python interfaces below. The current answer is edge-constrained: the friendly
+name must not be advertised as an exact shortest path through triangle interiors.
+**Surface Path** is the separate tool for supported analytic curved-surface models.
+
+NET owns session composition, revision binding and dispatch; this provider owns
+mesh checks and path computation. Evidence, operation specifications, execution
+attempts and verification records remain distinct. Repository URLs, package
+imports, schemas, digests and licence terms are unchanged.
 
 Part of **Notation Systems' computational instrumentation and evidence infrastructure**.
 
