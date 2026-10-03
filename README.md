@@ -21,7 +21,17 @@ mesh checks and path computation. Evidence, operation specifications, execution
 attempts and verification records remain distinct. Repository URLs, package
 imports, schemas, digests and licence terms are unchanged.
 
-Part of **Notation Systems' computational instrumentation and evidence infrastructure**.
+## Organization
+
+**Notation Systems Inc** is the parent organization. Its operating divisions are:
+
+| Division | Focus |
+| --- | --- |
+| **Notations Gaming** | Games and interactive worlds |
+| **Notations Manufacturing** | Industrial design, materials, and manufacturing systems |
+| **Notations Laboratories** | Research, scientific computing, simulation, and experimental validation |
+
+**Repository role:** **Notations Laboratories** supports scientific computing and mesh path research.
 
 **Status: experimental.** This repository implements a bounded Dijkstra baseline
 on the Euclidean edge lengths of a declared triangle mesh. Its answer is an
