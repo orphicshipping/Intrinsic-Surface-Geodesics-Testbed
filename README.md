@@ -23,15 +23,19 @@ imports, schemas, digests and licence terms are unchanged.
 
 ## Organization
 
-**Notation Systems Inc** is the parent organization. Its operating divisions are:
+**Notation Systems Inc** is a scientific computing and systems engineering company developing computational instruments, software, and interactive environments for understanding and building physical and virtual systems.
+
+Its development direction connects measurement, state estimation and sensor fusion, scientific modelling, simulation, and execution, from materials and machines to interactive worlds.
+
+As the parent organization, it operates through three divisions:
 
 | Division | Focus |
 | --- | --- |
-| **Notations Gaming** | Games and interactive worlds |
-| **Notations Manufacturing** | Industrial design, materials, and manufacturing systems |
-| **Notations Laboratories** | Research, scientific computing, simulation, and experimental validation |
+| **Notations Gaming** | Games, graphics, world building, interactive environments, and gameplay simulation |
+| **Notations Manufacturing** | Design, machinery integration, process development, fabrication, and production systems |
+| **Notations Laboratories** | Research and experimental validation in scientific computing, measurement, physics and chemistry modelling, materials, and simulation |
 
-**Repository role:** **Notations Laboratories** supports scientific computing and mesh path research.
+**Repository role:** **Notations Laboratories**. Mesh Path computes Dijkstra paths along edges of a declared triangle mesh and reports geometry quality and numerical limits. It supplies a bounded path primitive for investigation of physical and virtual geometry; the current path is an edge-constrained upper bound on continuous surface distance. Continuous surface geodesics and application validation remain separate work.
 
 **Status: experimental.** This repository implements a bounded Dijkstra baseline
 on the Euclidean edge lengths of a declared triangle mesh. Its answer is an
