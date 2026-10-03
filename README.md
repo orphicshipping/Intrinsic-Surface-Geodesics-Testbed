@@ -110,8 +110,8 @@ unimplemented capability here. The present distance bounds concern the declared
 mesh, not an unknown scanned object: scan noise, calibration uncertainty and
 physical accuracy are not established.
 
-[Notations Engineering Terminal (CIW)](https://github.com/giasonpooni/Notations-Engineering-Terminal)
-· [Stack map](https://github.com/giasonpooni/Notations-Engineering-Terminal/blob/main/docs/STACK.md)
+[Notations Engineering Terminal (CIW)](https://github.com/atomtrapping/Notations-Systems-Terminal)
+· [Stack map](https://github.com/atomtrapping/Notations-Systems-Terminal/blob/main/docs/STACK.md)
 · [Component boundary](docs/STACK_ROLE.md) · [Scope](docs/SCOPE.md)
 · [Contributor invariants](CONTRIBUTING.md)
 

@@ -3,7 +3,7 @@
 Notation Systems develops computational instrumentation and evidence infrastructure.
 This component supplies an experimental **mesh-edge shortest-path baseline** for
 investigating declared piecewise-flat surfaces. The
-[stack map](https://github.com/giasonpooni/Computational-Instrumentation-Workbench/blob/main/docs/STACK.md)
+[stack map](https://github.com/atomtrapping/Notations-Systems-Terminal/blob/main/docs/STACK.md)
 tracks workbench deployment separately from provider implementation.
 
 | Property | Delivered scope |
